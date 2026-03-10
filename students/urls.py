@@ -8,6 +8,9 @@ from .views import (
     StudentDeleteView,
     StudentViewSet,
     EnrollmentViewSet,
+    EnrollmentCreateView,
+    EnrollmentUpdateView,
+    EnrollmentDeleteView,
 )
 
 
@@ -25,4 +28,7 @@ urlpatterns = [
     path('<int:pk>/edit/', StudentUpdateView.as_view(), name='edit'),
     path('<int:pk>/delete/', StudentDeleteView.as_view(), name='delete'),
     path('api/', include(router.urls)),
+    path('enrollments/create/', EnrollmentCreateView.as_view(), name='enrollment_create'),
+    path('enrollments/<int:pk>/edit/', EnrollmentUpdateView.as_view(), name='enrollment_edit'),
+    path('enrollments/<int:pk>/delete/', EnrollmentDeleteView.as_view(), name='enrollment_delete'),
 ]

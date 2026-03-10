@@ -12,3 +12,6 @@ class EnrollmentForm(forms.ModelForm):
     class Meta:
         model = Enrollment
         fields = ['student', 'enrollment_date', 'active']
+        widgets = {
+            'enrollment_date': forms.DateInput(attrs={'type': 'date'}),
+        }
