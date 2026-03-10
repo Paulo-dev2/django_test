@@ -1,0 +1,5 @@
+https://github.com/diegoamferreira/django_test/
+
+1 - Isole matrículas dos alunos, criando um model para matrículas e criando uma relação entre os 2 models
+2 - Crie uma api simples com DRF expondo endpoints de Crud para os 2 models
+3 - Crie uma documentação Swagger de forma automática com uso de libs para essa api.
