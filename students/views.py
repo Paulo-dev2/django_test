@@ -1,8 +1,10 @@
 from django.urls import reverse_lazy
 from django import forms
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
-from .models import Student
+from rest_framework import viewsets
+from .models import Student, Enrollment
 from .forms import StudentForm
+from .serializers import StudentSerializer, EnrollmentSerializer
 
 
 class StudentListView(ListView):
@@ -35,3 +37,13 @@ class StudentUpdateView(UpdateView):
 class StudentDeleteView(DeleteView):
     model = Student
     success_url = reverse_lazy('students:list')
+
+
+class StudentViewSet(viewsets.ModelViewSet):
+    queryset = Student.objects.all()
+    serializer_class = StudentSerializer
+
+
+class EnrollmentViewSet(viewsets.ModelViewSet):
+    queryset = Enrollment.objects.all()
+    serializer_class = EnrollmentSerializer
