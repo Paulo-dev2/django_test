@@ -21,11 +21,6 @@ class StudentCreateView(CreateView):
     model = Student
     form_class = StudentForm
     success_url = reverse_lazy('students:list')
-    
-    def get_form(self, form_class=None):
-        form = super().get_form(form_class)
-        form.fields['enrollment_date'].widget = forms.DateInput(attrs={'type': 'date'})
-        return form
 
 
 class StudentUpdateView(UpdateView):
